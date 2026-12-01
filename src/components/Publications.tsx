@@ -8,7 +8,7 @@ const publications = [
   {
     title: 'CES: A Validated, Reproducible, and Scalable Simulator for the Edge-Cloud Continuum',
     authors: ['Nam Do', SELF, 'Henna Kokkonen', 'Hassan Mehmood', 'Vu Truong', 'Lauri Lovén'],
-    status: 'Preprint, arXiv:2611.41387',
+    status: 'Preprint',
     contribution: 'Conceptualization, Software, Investigation, Writing (review & editing)',
     link: 'https://arxiv.org/abs/2611.41387',
   },
