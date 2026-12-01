@@ -4,6 +4,14 @@ import { ArrowUpRight, BookOpenText } from 'lucide-react';
 
 const SELF = 'Rezwan Ahmad Nayreed';
 
+// The arXiv "X" mark: a red stroke crossing a neutral one.
+const ArxivMark = () => (
+  <svg viewBox="0 0 24 24" aria-hidden="true" className="h-[13px] w-[13px] shrink-0" fill="none" strokeLinecap="round">
+    <path d="M19 4 5 20" stroke="currentColor" strokeWidth="3" opacity="0.7" />
+    <path d="M5 4l14 16" stroke="#b31b1b" strokeWidth="3.2" />
+  </svg>
+);
+
 const publications = [
   {
     title: 'CES: A Validated, Reproducible, and Scalable Simulator for the Edge-Cloud Continuum',
@@ -11,6 +19,7 @@ const publications = [
     status: 'Preprint',
     contribution: 'Conceptualization, Software, Investigation, Writing (review & editing)',
     link: 'https://arxiv.org/abs/2611.41387',
+    linkLabel: 'arxiv.org/abs/2611.41387',
   },
 ];
 
@@ -64,6 +73,12 @@ const Publications = () => {
                 <p className="text-sm text-mute mt-4">
                   <span className="text-charcoal">My role:</span> {pub.contribution}
                 </p>
+              </div>
+              <div className="mt-5">
+                <span className="inline-flex max-w-full items-center gap-1.5 font-mono text-xs text-mute group-hover:text-ink transition-colors">
+                  <ArxivMark />
+                  <span className="min-w-0 break-all">{pub.linkLabel}</span>
+                </span>
               </div>
             </a>
           ))}
