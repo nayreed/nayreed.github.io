@@ -1,5 +1,6 @@
 // "exit" easter egg: the whole site switches off like an old CRT monitor,
-// stays dark for a moment, shouts GOTCHA!!!, then comes back as if nothing happened.
+// stays blank for a moment, shouts GOTCHA!!!, then comes back as if nothing happened.
+// The colours follow the theme: a dark screen in dark mode, an inverted light screen in light mode.
 // Plain DOM + Web Animations API, so it works on top of whatever React has rendered.
 
 import { notifyMascot } from './mascotBus';
@@ -15,6 +16,12 @@ export async function playExitGotcha(): Promise<void> {
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const html = document.documentElement;
+  const isDark = html.classList.contains('dark');
+  // Matches the site's tokens: dark = black screen + paper-coloured line/text,
+  // light = eggshell screen + warm-ink line/text.
+  const palette = isDark
+    ? { screen: '#000', line: '#fffdf7', glow: 'rgba(255, 253, 247, 0.65)', text: '#f3efe6' }
+    : { screen: '#f7f3ea', line: '#1c1917', glow: 'rgba(28, 25, 23, 0.45)', text: '#1c1917' };
   const saved = {
     overflow: html.style.overflow,
     position: root.style.position,
@@ -23,17 +30,17 @@ export async function playExitGotcha(): Promise<void> {
     visibility: root.style.visibility,
   };
 
-  // Black backdrop behind the page, so the collapsing page shrinks onto a dark screen.
+  // Backdrop behind the page, so the collapsing page shrinks onto a blank screen.
   const backdrop = document.createElement('div');
   backdrop.setAttribute('aria-hidden', 'true');
   Object.assign(backdrop.style, {
     position: 'fixed',
     inset: '0',
-    background: '#000',
+    background: palette.screen,
     zIndex: '9998',
   });
 
-  // Glowing horizontal line the screen collapses into (theme-independent).
+  // Glowing horizontal line the screen collapses into.
   const line = document.createElement('div');
   line.setAttribute('aria-hidden', 'true');
   Object.assign(line.style, {
@@ -43,8 +50,8 @@ export async function playExitGotcha(): Promise<void> {
     top: '50%',
     height: '3px',
     marginTop: '-1.5px',
-    background: '#fffdf7',
-    boxShadow: '0 0 14px 4px rgba(255, 253, 247, 0.65)',
+    background: palette.line,
+    boxShadow: `0 0 14px 4px ${palette.glow}`,
     zIndex: '10000',
     opacity: '0',
     pointerEvents: 'none',
@@ -64,7 +71,7 @@ export async function playExitGotcha(): Promise<void> {
     textAlign: 'center',
     fontSize: 'clamp(3.5rem, 16vw, 13rem)',
     lineHeight: '1',
-    color: '#f3efe6',
+    color: palette.text,
     zIndex: '10000',
     opacity: '0',
     pointerEvents: 'none',
@@ -111,7 +118,7 @@ export async function playExitGotcha(): Promise<void> {
       ).finished;
     }
 
-    // 3) a moment of darkness
+    // 3) a moment of blankness
     await wait(reduceMotion ? 400 : 700);
 
     // 4) GOTCHA!!! pops in and holds
