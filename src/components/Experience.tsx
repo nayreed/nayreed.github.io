@@ -22,7 +22,7 @@ const experiences = [
     location: 'Oulu, Finland',
     period: 'January 2026 - June 2026',
     achievements: [
-      'Co-authored a journal manuscript presenting the Continuum Ecosystem Simulator (CES), an extension of EISim, contributing to its conceptualization, software development, investigation, and manuscript review and editing.',
+      'Co-authored a research preprint on the Continuum Ecosystem Simulator (CES), an extension of EISim, contributing to its conceptualization, software development, investigation, and manuscript review and editing.',
       'Implemented and upgraded deep reinforcement learning agents for learning-based resource-management experiments in edge-computing simulation environments.',
       'Designed stress-testing, out-of-distribution evaluation, and domain-randomization workflows to analyze agent robustness under varying simulation conditions.',
       'Developed a prototype desktop software application, integrating scenario configuration, simulator setup generation, experiment execution, and result inspection.',
