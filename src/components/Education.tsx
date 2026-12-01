@@ -27,6 +27,7 @@ const courseworkGroups = [
       { name: 'Digital Filters', grade: '3' },
       { name: 'Simulations & Tools for Telecommunications', grade: '4' },
       { name: 'Electronic Measurement Techniques', grade: '5' },
+      { name: 'Digital Techniques 2', grade: '' },
       { name: 'Electronics Design', grade: '4' },
       { name: 'Optical Systems', grade: '5' },
     ],
@@ -39,7 +40,7 @@ const satScores = [
   { subject: 'Reading & Writing', score: '620' },
 ];
 
-const completedCredits = 142;
+const completedCredits = 157;
 const requiredCredits = 180;
 const progressPercent = (completedCredits / requiredCredits) * 100;
 const longCourseNames = new Set(['Probability & Mathematical Statistics', 'Simulations & Tools for Telecommunications']);
@@ -118,7 +119,9 @@ const Education = () => {
                         className={longCourseNames.has(course.name) ? 'chip text-[9px] min-[390px]:text-[10px] sm:text-xs' : 'chip'}
                       >
                         <span className="min-w-0">{course.name}</span>
-                        <span className="ml-2 shrink-0 text-ink font-medium">{course.grade}</span>
+                        {course.grade && (
+                          <span className="ml-2 shrink-0 text-ink font-medium">{course.grade}</span>
+                        )}
                       </span>
                     ))}
                   </div>
