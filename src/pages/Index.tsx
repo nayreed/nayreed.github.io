@@ -109,8 +109,8 @@ const Index = () => {
       <main>
         <Hero />
         <Experience />
-        <Projects />
         <Publications />
+        <Projects />
         <Education />
         <Skills />
         <ExtracurricularActivities />

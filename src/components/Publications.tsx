@@ -1,15 +1,19 @@
 import React from 'react';
 import SectionHeader from './SectionHeader';
-import { BookOpenText, Hourglass } from 'lucide-react';
+import { ArrowUpRight, BookOpenText, Hourglass } from 'lucide-react';
 
 const SELF = 'Rezwan Ahmad Nayreed';
 
 const publications = [
   {
-    title: 'CES: A Calibrated, Reproducible, and Scalable Simulator for the Edge-Cloud Continuum',
-    authors: ['Nam Do', 'Henna Kokkonen', SELF, 'Hassan Mehmood', 'Vu Truong', 'Lauri Lovén'],
-    status: 'In preparation',
+    title: 'CES: A Validated, Reproducible, and Scalable Simulator for the Edge-Cloud Continuum',
+    authors: ['Nam Do', SELF, 'Henna Kokkonen', 'Hassan Mehmood', 'Vu Truong', 'Lauri Lovén'],
+    status: 'Preprint, arXiv:2611.41387',
     contribution: 'Conceptualization, Software, Investigation, Writing (review & editing)',
+    link: {
+      label: 'arXiv',
+      url: 'https://arxiv.org/abs/2611.41387',
+    },
   },
 ];
 
@@ -54,6 +58,18 @@ const Publications = () => {
                 <p className="text-sm text-mute mt-3">
                   <span className="text-charcoal">My role:</span> {pub.contribution}
                 </p>
+                <a
+                  href={pub.link.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex items-center gap-1 mt-4 text-sm font-medium text-ink underline underline-offset-4 decoration-hairline-strong hover:decoration-ink transition-colors"
+                >
+                  {pub.link.label}
+                  <ArrowUpRight
+                    size={14}
+                    className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  />
+                </a>
               </div>
             </article>
           ))}
