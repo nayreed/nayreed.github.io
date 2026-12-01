@@ -27,7 +27,7 @@ const courseworkGroups = [
       { name: 'Digital Filters', grade: '3' },
       { name: 'Simulations & Tools for Telecommunications', grade: '4' },
       { name: 'Electronic Measurement Techniques', grade: '5' },
-      { name: 'Digital Techniques 2', grade: '' },
+      { name: 'Digital Techniques 2', grade: '5' },
       { name: 'Electronics Design', grade: '4' },
       { name: 'Optical Systems', grade: '5' },
     ],
