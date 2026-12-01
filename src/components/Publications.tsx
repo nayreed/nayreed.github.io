@@ -1,16 +1,9 @@
 import React from 'react';
 import SectionHeader from './SectionHeader';
+import ArxivLogo from './ArxivLogo';
 import { ArrowUpRight, BookOpenText } from 'lucide-react';
 
 const SELF = 'Rezwan Ahmad Nayreed';
-
-// The arXiv "X" mark: a red stroke crossing a neutral one.
-const ArxivMark = () => (
-  <svg viewBox="0 0 24 24" aria-hidden="true" className="h-[13px] w-[13px] shrink-0" fill="none" strokeLinecap="round">
-    <path d="M19 4 5 20" stroke="currentColor" strokeWidth="3" opacity="0.7" />
-    <path d="M5 4l14 16" stroke="#b31b1b" strokeWidth="3.2" />
-  </svg>
-);
 
 const publications = [
   {
@@ -76,7 +69,7 @@ const Publications = () => {
               </div>
               <div className="mt-5">
                 <span className="inline-flex max-w-full items-center gap-1.5 font-mono text-xs text-mute group-hover:text-ink transition-colors">
-                  <ArxivMark />
+                  <ArxivLogo className="h-[15px] w-auto shrink-0" />
                   <span className="min-w-0 break-all">{pub.linkLabel}</span>
                 </span>
               </div>
