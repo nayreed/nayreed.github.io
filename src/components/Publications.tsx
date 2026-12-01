@@ -1,6 +1,6 @@
 import React from 'react';
 import SectionHeader from './SectionHeader';
-import ArxivLogo from './ArxivLogo';
+import arxivIcon from '@/assets/arxiv.png';
 import { ArrowUpRight, BookOpenText } from 'lucide-react';
 
 const SELF = 'Rezwan Ahmad Nayreed';
@@ -69,7 +69,7 @@ const Publications = () => {
               </div>
               <div className="mt-5">
                 <span className="inline-flex max-w-full items-center gap-1.5 font-mono text-xs text-mute group-hover:text-ink transition-colors">
-                  <ArxivLogo className="h-[15px] w-auto shrink-0" />
+                  <img src={arxivIcon} alt="" aria-hidden="true" className="h-[15px] w-auto shrink-0" />
                   <span className="min-w-0 break-all">{pub.linkLabel}</span>
                 </span>
               </div>
