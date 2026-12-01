@@ -1,6 +1,6 @@
 import React from 'react';
 import SectionHeader from './SectionHeader';
-import { ArrowUpRight, BookOpenText, FileText } from 'lucide-react';
+import { ArrowUpRight, BookOpenText } from 'lucide-react';
 
 const SELF = 'Rezwan Ahmad Nayreed';
 
@@ -30,7 +30,7 @@ const Publications = () => {
               className="group card-hairline block p-4 sm:p-8 md:p-10 transition-colors hover:border-hairline-strong"
               data-reveal="scale"
             >
-              <div className="flex items-start gap-2 min-[380px]:gap-3 sm:gap-4">
+              <div className="flex items-start gap-2 min-[380px]:gap-3 sm:gap-4 md:gap-5">
                 <div className="w-9 h-9 min-[380px]:w-11 min-[380px]:h-11 rounded-full bg-soft border border-hairline flex items-center justify-center text-ink shrink-0">
                   <BookOpenText size={18} />
                 </div>
@@ -38,8 +38,7 @@ const Publications = () => {
                     On phones it sits below the title, like the date pills on the other cards. */}
                 <div className="min-w-0 flex-1 flow-root">
                   <h3 className="inline font-display text-base sm:text-xl font-bold text-ink leading-snug">{pub.title}</h3>
-                  <span className="hidden md:inline-flex float-right ml-3 max-w-full items-center justify-center gap-2 font-mono text-xs text-charcoal text-center border border-hairline rounded-full px-3 py-1.5">
-                    <FileText size={12} className="shrink-0" />
+                  <span className="hidden md:inline-flex float-right ml-4 mt-3 max-w-full items-center justify-center gap-2 font-mono text-xs text-charcoal text-center border border-hairline rounded-full px-3 py-1.5">
                     {pub.status}
                   </span>
                 </div>
@@ -50,11 +49,10 @@ const Publications = () => {
               </div>
               <div className="flex flex-col gap-2 mt-4 md:hidden">
                 <span className="inline-flex max-w-full items-center justify-center gap-2 font-mono text-xs text-charcoal text-center border border-hairline rounded-full px-3 py-1.5">
-                  <FileText size={12} className="shrink-0" />
                   {pub.status}
                 </span>
               </div>
-              <div className="mt-6">
+              <div className="mt-8">
                 <p className="text-fade text-[15px] leading-relaxed">
                   {pub.authors.map((author, i) => (
                     <React.Fragment key={author}>
@@ -63,7 +61,7 @@ const Publications = () => {
                     </React.Fragment>
                   ))}
                 </p>
-                <p className="text-sm text-mute mt-3">
+                <p className="text-sm text-mute mt-4">
                   <span className="text-charcoal">My role:</span> {pub.contribution}
                 </p>
               </div>
