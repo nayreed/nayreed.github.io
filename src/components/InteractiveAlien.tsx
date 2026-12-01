@@ -34,7 +34,7 @@ const shortcutMessages = {
 const sectionQuips: Record<string, string> = {
   experience: 'Ohh my god so researchyyyy !!!',
   projects: 'Built with love and a lot of debugging.',
-  publications: 'In preparation… like my sleep schedule.',
+  publications: 'Mun P U B L I C A T I O N ^^',
   education: 'Study mode: ON.',
   skills: 'So many tools. Such a tidy table.',
   activities: 'Busy human, this one.',

@@ -1,6 +1,6 @@
 import React from 'react';
 import SectionHeader from './SectionHeader';
-import { ArrowUpRight, BookOpenText, Hourglass } from 'lucide-react';
+import { ArrowUpRight, BookOpenText, FileText } from 'lucide-react';
 
 const SELF = 'Rezwan Ahmad Nayreed';
 
@@ -10,10 +10,7 @@ const publications = [
     authors: ['Nam Do', SELF, 'Henna Kokkonen', 'Hassan Mehmood', 'Vu Truong', 'Lauri Lovén'],
     status: 'Preprint, arXiv:2611.41387',
     contribution: 'Conceptualization, Software, Investigation, Writing (review & editing)',
-    link: {
-      label: 'arXiv',
-      url: 'https://arxiv.org/abs/2611.41387',
-    },
+    link: 'https://arxiv.org/abs/2611.41387',
   },
 ];
 
@@ -25,7 +22,14 @@ const Publications = () => {
 
         <div className="space-y-5">
           {publications.map((pub) => (
-            <article key={pub.title} className="card-hairline p-4 sm:p-8 md:p-10" data-reveal="scale">
+            <a
+              key={pub.title}
+              href={pub.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group card-hairline block p-4 sm:p-8 md:p-10 transition-colors hover:border-hairline-strong"
+              data-reveal="scale"
+            >
               <div className="flex items-start gap-2 min-[380px]:gap-3 sm:gap-4">
                 <div className="w-9 h-9 min-[380px]:w-11 min-[380px]:h-11 rounded-full bg-soft border border-hairline flex items-center justify-center text-ink shrink-0">
                   <BookOpenText size={18} />
@@ -35,14 +39,18 @@ const Publications = () => {
                 <div className="min-w-0 flex-1 flow-root">
                   <h3 className="inline font-display text-base sm:text-xl font-bold text-ink leading-snug">{pub.title}</h3>
                   <span className="hidden md:inline-flex float-right ml-3 max-w-full items-center justify-center gap-2 font-mono text-xs text-charcoal text-center border border-hairline rounded-full px-3 py-1.5">
-                    <Hourglass size={12} className="shrink-0" />
+                    <FileText size={12} className="shrink-0" />
                     {pub.status}
                   </span>
                 </div>
+                <ArrowUpRight
+                  size={18}
+                  className="shrink-0 mt-1 text-mute group-hover:text-ink transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                />
               </div>
               <div className="flex flex-col gap-2 mt-4 md:hidden">
                 <span className="inline-flex max-w-full items-center justify-center gap-2 font-mono text-xs text-charcoal text-center border border-hairline rounded-full px-3 py-1.5">
-                  <Hourglass size={12} className="shrink-0" />
+                  <FileText size={12} className="shrink-0" />
                   {pub.status}
                 </span>
               </div>
@@ -58,20 +66,8 @@ const Publications = () => {
                 <p className="text-sm text-mute mt-3">
                   <span className="text-charcoal">My role:</span> {pub.contribution}
                 </p>
-                <a
-                  href={pub.link.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-1 mt-4 text-sm font-medium text-ink underline underline-offset-4 decoration-hairline-strong hover:decoration-ink transition-colors"
-                >
-                  {pub.link.label}
-                  <ArrowUpRight
-                    size={14}
-                    className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                  />
-                </a>
               </div>
-            </article>
+            </a>
           ))}
         </div>
       </div>
